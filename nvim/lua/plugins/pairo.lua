@@ -5,6 +5,7 @@ return {
         opts = {
             endpoint = "http://127.0.0.1:7420",
             timeout = 30,
+            model = "qwen2.5-coder:7b",
         },
     },
 }

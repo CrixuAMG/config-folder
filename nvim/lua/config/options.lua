@@ -40,16 +40,17 @@ opt.signcolumn = "yes"
 opt.clipboard:append("unnamedplus")
 
 -- Use Kitty's OSC 52 clipboard from inside Docker.
-local osc52 = require("vim.ui.clipboard.osc52")
+vim.opt.clipboard = "unnamedplus"
+
 vim.g.clipboard = {
-    name = "OSC 52",
+    name = "macOS Clipboard",
     copy = {
-        ["+"] = osc52.copy("+"),
-        ["*"] = osc52.copy("*"),
+        ["+"] = "pbcopy",
+        ["*"] = "pbcopy",
     },
     paste = {
-        ["+"] = osc52.paste("+"),
-        ["*"] = osc52.paste("*"),
+        ["+"] = "pbpaste",
+        ["*"] = "pbpaste",
     },
     cache_enabled = 0,
 }

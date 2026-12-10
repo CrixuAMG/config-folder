@@ -59,6 +59,7 @@ install_brew_packages() {
         tree-sitter-cli
         lazygit
         opencode
+        zellij
     )
 
     for package in "${packages[@]}"; do
@@ -81,6 +82,8 @@ install_brew_casks() {
         dockdoor-pro
         plex
         scroll-reverser
+        tailscale
+        claude-code
     )
 
     brew install --cask "${casks[@]}"
