@@ -8,6 +8,7 @@ local servers = {
     "ts_ls",
     "tailwindcss",
     "vue_ls",
+    "vue-language-server",
 }
 
 -- Mason-lspconfig doesn't recognize "vue_ls", so exclude it from ensure_installed

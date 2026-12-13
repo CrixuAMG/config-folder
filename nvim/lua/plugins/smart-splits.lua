@@ -25,7 +25,7 @@ return {
 
             move = {
                 at_edge = "wrap",
-                float = "previous",
+                -- float = "previous",
             },
 
             resize = {
