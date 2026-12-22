@@ -84,6 +84,8 @@ install_brew_casks() {
         scroll-reverser
         tailscale
         claude-code
+        anomalyco/tap/spaceman
+        sizzy
     )
 
     brew install --cask "${casks[@]}"
