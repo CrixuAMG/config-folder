@@ -1,0 +1,25 @@
+{
+  "models": {
+    "coder": {
+      "backend": "llamacpp",
+      "model": "qwen2.5-coder:7b",
+      "pinned": true,
+      "context_length": 8192
+    },
+    "qwen3-8b": {
+      "backend": "ollama",
+      "model": "qwen3:8b"
+    }
+  },
+  "roles": {
+    "chat": [
+      "qwen3-8b"
+    ],
+    "fim": [
+      "coder"
+    ],
+    "nes": [
+      "coder"
+    ]
+  }
+}

@@ -60,6 +60,27 @@
 !bin/
 !bin/**
 
+!githooks/
+!githooks/**
+
+# cairn: config and prompts only (not the database, logs, pid, run state or token)
+!cairn/
+!cairn/config.jsonc
+!cairn/prompts/
+!cairn/prompts/**
+
+!zellij/
+!zellij/config.kdl
+
+# opencode: config only (service.json is local state)
+!opencode/
+!opencode/opencode.json
+
+########################################
+# Backups, wherever an allow rule above would let them in
+*.bak
+*.bak-*
+
 ########################################
 # Ignore editor / IDE files
 ########################################

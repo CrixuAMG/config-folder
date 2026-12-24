@@ -1,0 +1,24 @@
+// Use non-colliding keybindings.
+// Ctrl+Space is our custom unlock/prefix key.
+keybinds preset="unlock-first" unlock="Ctrl Space" primary="Ctrl" {
+}
+
+// Enable enhanced keyboard protocol.
+support_kitty_keyboard_protocol true
+
+// General behavior
+pane_frames true
+mouse_mode true
+copy_on_select true
+
+// Session behavior
+simplified_ui false
+pane_viewport_serialization true
+scroll_buffer_size 10000
+
+split_direction "horizontal"
+
+// Theme
+theme "default"
+
+show_startup_tips false
