@@ -5,10 +5,10 @@ gui:
   language: 'en'
 customCommands:
   - key: "<c-g>"
-    description: "AI commit message (opencode)"
+    description: "AI commit message (cairn)"
     context: "files"
     command: |
-      MSG=$($HOME/.config/bin/opencode-commit)
+      MSG=$($HOME/.config/bin/cairn-commit)
       if [ -n "$MSG" ]; then
         git commit -m "$MSG"
       else

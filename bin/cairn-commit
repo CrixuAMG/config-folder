@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Generate a conventional commit message for the staged (or unstaged) diff with cairn.
+set -euo pipefail
+
+diff=$(git diff --cached)
+names=$(git diff --cached --name-only)
+if [ -z "$diff" ]; then
+  diff=$(git diff)
+  names=$(git diff --name-only)
+fi
+if [ -z "$diff" ]; then
+  echo "No changes detected" >&2
+  exit 1
+fi
+
+files=$(printf '%s\n' "$names" | grep -c . || true)
+lines=$(printf '%s\n' "$diff" | wc -l | tr -d ' ')
+
+if [ "$files" -gt 3 ] || [ "$lines" -gt 100 ]; then
+  system="Write a conventional git commit message for the diff the user sends. \
+Line 1: the subject (max 72 chars, conventional commit style). Then a blank line, \
+then a body of bullet points (- prefix) explaining the key changes, wrapped at 72 chars. \
+Output ONLY the message text: no code fences, no quotes, no commentary."
+else
+  system="Write a conventional git commit message for the diff the user sends. \
+Output ONLY the subject line (max 72 chars, conventional commit style): \
+no code fences, no quotes, no commentary."
+fi
+
+msg=$(printf '%s\n' "$diff" | head -n 300 | cairn generate --role chat --system "$system" 2>/dev/null \
+  | sed -e '/^```/d' -e 's/`//g' \
+  | sed -e '/./,$!d')   # drop leading blank lines
+
+if [ -z "$msg" ]; then
+  exit 1
+fi
+
+# Prefix a ticket id from the branch name (e.g. ABC-123), as before.
+branch=$(git branch --show-current 2>/dev/null || true)
+ticket=$(printf '%s' "$branch" | grep -oE '[A-Z]+-[0-9]+' | head -n1 || true)
+if [ -n "$ticket" ]; then
+  msg="$ticket $msg"
+fi
+
+printf '%s\n' "$msg"
