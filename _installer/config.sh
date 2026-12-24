@@ -66,6 +66,10 @@ setup_config_files() {
         fi
     fi
 
+    # Pre-commit hook (runs nvim/tests and checks shell scripts)
+    git -C "$CONFIG_DIR" config core.hooksPath githooks
+    print_success "Pre-commit hook enabled (core.hooksPath githooks)"
+
     # Copy Starship configuration
     if [ -f "$HOME/.config/starship.toml" ]; then
         cp "$HOME/.config/starship.toml" "$HOME/"

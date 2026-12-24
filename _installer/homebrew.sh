@@ -6,6 +6,41 @@ source "$SCRIPT_DIR/common.sh"
 
 OS=$(detect_os)
 
+# Package lists, shared by the installer and `install.sh --check`.
+BREW_PACKAGES=(
+    neovim
+    starship
+    atuin
+    nushell
+    btop
+    ripgrep
+    fd
+    adr-tools
+    bat
+    yarn
+    zoxide
+    git-delta
+    jq
+    tree
+    tree-sitter
+    tree-sitter-cli
+    lazygit
+    opencode
+    zellij
+)
+
+# Casks are only installed on macOS.
+BREW_CASKS=(
+    bartender
+    dockdoor-pro
+    plex
+    scroll-reverser
+    tailscale
+    claude-code
+    anomalyco/tap/spaceman
+    sizzy
+)
+
 install_homebrew() {
     print_info "Checking for Homebrew..."
 
@@ -40,27 +75,7 @@ brew_install_formula() {
 install_brew_packages() {
     print_info "Installing packages via Homebrew..."
 
-    local packages=(
-        neovim
-        starship
-        atuin
-        nushell
-        btop
-        ripgrep
-        fd
-        adr-tools
-        bat
-        yarn
-        zoxide
-        git-delta
-        jq
-        tree
-        tree-sitter
-        tree-sitter-cli
-        lazygit
-        opencode
-        zellij
-    )
+    local packages=("${BREW_PACKAGES[@]}")
 
     for package in "${packages[@]}"; do
         brew_install_formula "$package"
@@ -77,16 +92,7 @@ install_brew_casks() {
 
     print_info "Installing casks via Homebrew..."
 
-    local casks=(
-        bartender
-        dockdoor-pro
-        plex
-        scroll-reverser
-        tailscale
-        claude-code
-        anomalyco/tap/spaceman
-        sizzy
-    )
+    local casks=("${BREW_CASKS[@]}")
 
     brew install --cask "${casks[@]}"
 

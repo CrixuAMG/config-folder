@@ -8,6 +8,13 @@ INSTALLER_DIR="$SCRIPT_DIR/_installer"
 # Source common utilities
 source "$INSTALLER_DIR/common.sh"
 
+# ./install.sh --check: report what would change, change nothing
+if [[ "${1:-}" == "--check" ]]; then
+    source "$INSTALLER_DIR/check.sh"
+    run_checks
+    exit 0
+fi
+
 # Print banner
 print_section "Development Environment Installer"
 print_info "This script will install and configure your development environment"

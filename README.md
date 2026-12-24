@@ -17,6 +17,8 @@ git clone git@github.com:CrixuAMG/config-folder ~/.config
 
 After pulling the latest version of this repository, run `~/.config/install.sh` to update your configurations.
 
+Run `~/.config/install.sh --check` first to see what it would change without changing anything, and `~/.config/bin/dotfiles-doctor` to check that the tools, scripts, cairn prompts and links this config relies on are in place.
+
 Open Neovim with this config:
 
 ```sh
@@ -36,6 +38,11 @@ These files are kept in this repository and installed as symlinks by `install.sh
 Edit them here, never in `$HOME`: the symlinks pick up your changes immediately. If a real file already exists in `$HOME`, `install.sh` prints a diff and asks before replacing it, and keeps a timestamped backup (`~/.zshrc.bak-<date>`).
 
 Inside this repository, paths are relative to the repo or use `$HOME`/`~` instead of absolute paths, so the configuration keeps working on other machines.
+
+## Checks and AI helpers
+
+- `githooks/pre-commit` runs `nvim/tests/run.sh` when anything under `nvim/` is staged, and syntax-checks staged shell scripts. `install.sh` enables it with `git config core.hooksPath githooks`.
+- `bin/cairn-commit` writes commit messages and `bin/cairn-pr` drafts PR descriptions with cairn, using the prompts in `cairn/prompts/`. In lazygit: `<c-g>` commits with a generated message (files) or rewords a commit (commits), `<c-x>` explains a commit (commits) or drafts a PR description to the clipboard (branches).
 
 ## Plugins
 
