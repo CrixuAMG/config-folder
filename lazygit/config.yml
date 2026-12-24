@@ -17,25 +17,42 @@ customCommands:
       fi
     output: popup
   - key: "<c-g>"
-    description: "AI reword commit (opencode)"
+    description: "AI reword commit (cairn)"
     context: "commits"
     command: |
-      MSG=$($HOME/.config/bin/opencode-reword {{.SelectedCommit.Hash}})
-      if [ -n "$MSG" ]; then
-        HASH="{{.SelectedCommit.Hash}}"
-        if [ "$HASH" = "$(git rev-parse HEAD)" ]; then
-          git commit --amend -m "$MSG"
-        else
-          UPSTREAM="$HASH^"
-          git rev-parse "$UPSTREAM" >/dev/null 2>&1 || UPSTREAM="--root"
-          GIT_SEQUENCE_EDITOR="sed -i '0,/^pick/s//reword/'" \
-          GIT_EDITOR="sh -c 'echo \"$MSG\" > \"\$1\"' --" \
-          git rebase -i "$UPSTREAM"
-        fi
-      else
+      HASH="{{.SelectedCommit.Hash}}"
+      MSGFILE=$(mktemp)
+      trap 'rm -f "$MSGFILE"' EXIT
+      if ! $HOME/.config/bin/cairn-commit "$HASH" > "$MSGFILE" || [ ! -s "$MSGFILE" ]; then
         echo "Failed to generate message" >&2
         exit 1
       fi
+      if [ "$HASH" = "$(git rev-parse HEAD)" ]; then
+        git commit --amend -F "$MSGFILE"
+      else
+        UPSTREAM="$HASH^"
+        git rev-parse --verify -q "$UPSTREAM" >/dev/null || UPSTREAM="--root"
+        # The first todo line is the selected commit; mark it for rewording and
+        # let the "editor" write the generated message (portable: no GNU sed).
+        GIT_SEQUENCE_EDITOR="perl -pi -e 's/^pick/reword/ if \$. == 1'" \
+        GIT_EDITOR="cp '$MSGFILE'" \
+        git rebase -i --autostash "$UPSTREAM"
+      fi
+    output: popup
+  - key: "<c-x>"
+    description: "Explain commit (cairn)"
+    context: "commits"
+    command: |
+      git show --stat --patch --no-notes {{.SelectedCommit.Hash}} | head -n 400 \
+        | cairn run --no-tools -p "Explain what this commit changes and why, for a reviewer. Start with one sentence of summary, then the notable changes. Be brief." 2>/dev/null
+    output: popup
+  - key: "<c-x>"
+    description: "Draft PR description (cairn, copied to clipboard)"
+    context: "localBranches"
+    command: |
+      MSG=$($HOME/.config/bin/cairn-pr {{.SelectedLocalBranch.Name}}) || exit 1
+      printf '%s\n' "$MSG" | pbcopy
+      printf '%s\n' "$MSG"
     output: popup
 git:
   autoForwardBranches: 'allBranches'

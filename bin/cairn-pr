@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Draft a PR description for a branch with cairn (prompt: ~/.config/cairn/prompts/pr.md).
+#
+#   cairn-pr [branch] [base]   branch defaults to the current one; base to the
+#                              remote default branch, else main or master
+set -euo pipefail
+
+branch="${1:-$(git branch --show-current)}"
+base="${2:-}"
+if [ -z "$base" ]; then
+  base=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)
+  for candidate in main master; do
+    [ -n "$base" ] && break
+    git rev-parse --verify -q "$candidate" >/dev/null && base="$candidate"
+  done
+fi
+if [ -z "$base" ]; then
+  echo "No base branch found; pass one: cairn-pr <branch> <base>" >&2
+  exit 1
+fi
+
+fork=$(git merge-base "$base" "$branch")
+log=$(git log --reverse --format='- %s%n%b' "$fork..$branch")
+if [ -z "$log" ]; then
+  echo "$branch has no commits on top of $base" >&2
+  exit 1
+fi
+
+git diff --stat --patch "$fork" "$branch" | head -n 600 \
+  | cairn run pr -i log="$log" -i diff=@- 2>/dev/null \
+  | sed -e '/./,$!d'
