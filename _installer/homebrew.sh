@@ -27,6 +27,7 @@ BREW_PACKAGES=(
     lazygit
     opencode
     zellij
+    yazi
 )
 
 # Casks are only installed on macOS.

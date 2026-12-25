@@ -27,7 +27,7 @@ return {
                     {
                         desc = "  Files",
                         group = "DashboardShortCut",
-                        action = "Oil",
+                        action = "Yazi",
                         key = "f",
                     },
                     {

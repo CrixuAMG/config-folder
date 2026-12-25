@@ -1,0 +1,6 @@
+# Oil-like keys for yazi (used standalone and inside nvim via yazi.nvim)
+[[mgr.prepend_keymap]]
+on   = "-"
+run  = "leave"
+desc = "Go to parent directory (like oil)"
+

@@ -76,6 +76,9 @@
 !opencode/
 !opencode/opencode.json
 
+!yazi/
+!yazi/**
+
 ########################################
 # Backups, wherever an allow rule above would let them in
 *.bak

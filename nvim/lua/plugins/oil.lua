@@ -1,6 +1,8 @@
+-- Disabled in favour of yazi.nvim (see yazi.lua). Flip `enabled` back to true to restore.
 return {
     {
         'barrettruth/canola.nvim',
+        enabled = false,
         ---@module 'oil'
         ---@type oil.SetupOpts
         -- opts = {},
@@ -17,11 +19,13 @@ return {
     },
     {
         "JezerM/oil-lsp-diagnostics.nvim",
+        enabled = false,
         dependencies = { "stevearc/oil.nvim" },
         opts = {}
     },
     {
         "malewicz1337/oil-git.nvim",
+        enabled = false,
         dependencies = { "stevearc/oil.nvim" },
     },
 }
