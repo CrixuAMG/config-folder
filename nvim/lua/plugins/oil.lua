@@ -1,4 +1,4 @@
--- Disabled in favour of yazi.nvim (see yazi.lua). Flip `enabled` back to true to restore.
+-- Disabled in favour of superfile (see superfile.lua). Flip `enabled` back to true to restore.
 return {
     {
         'barrettruth/canola.nvim',

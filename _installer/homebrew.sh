@@ -28,6 +28,7 @@ BREW_PACKAGES=(
     opencode
     zellij
     yazi
+    superfile
 )
 
 # Casks are only installed on macOS.

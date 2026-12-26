@@ -1,3 +1,4 @@
+-- Disabled in favour of superfile (see superfile.lua). Flip `enabled` back to true to restore.
 -- yazi.nvim: file manager in a floating window, configured to feel like oil.nvim.
 --   -      open at the current file (like :Oil)
 --   _      open at the cwd          (like oil's `_`)
@@ -6,6 +7,7 @@
 return {
     {
         "mikavilpas/yazi.nvim",
+        enabled = false,
         version = "*",
         event = "VeryLazy",
         dependencies = {
