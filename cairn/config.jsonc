@@ -6,6 +6,11 @@
       "pinned": true,
       "context_length": 8192
     },
+    "gemma4-26b": {
+      "backend": "ollama",
+      "model": "gemma4:26b",
+      "context_length": 32768
+    },
     "qwen3-8b": {
       "backend": "ollama",
       "model": "qwen3:8b"
@@ -20,6 +25,10 @@
     ],
     "nes": [
       "coder"
+    ],
+    "story": [
+      "gemma4-26b",
+      "qwen3-8b"
     ]
   }
 }

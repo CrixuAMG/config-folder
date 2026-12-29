@@ -27,7 +27,7 @@ BREW_PACKAGES=(
     lazygit
     opencode
     zellij
-    yazi
+    # yazi
     superfile
 )
 
