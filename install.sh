@@ -1,6 +1,54 @@
 #!/bin/bash
 set -e  # Exit on error
 
+# Bootstrap: when run through `curl ... | bash` there is no repository on
+# disk yet. Clone (or update) it, then run the install.sh from the clone.
+# Override the defaults with DOTFILES_REPO, DOTFILES_DIR or DOTFILES_BRANCH.
+bootstrap() {
+    local repo="${DOTFILES_REPO:-https://github.com/CrixuAMG/config-folder.git}"
+    local dir="${DOTFILES_DIR:-$HOME/.config}"
+    local branch="${DOTFILES_BRANCH:-main}"
+
+    if ! command -v git >/dev/null 2>&1; then
+        if [[ "$(uname -s)" == "Darwin" ]]; then
+            echo "git is not installed. Starting the Xcode Command Line Tools installer;"
+            echo "run this command again once that has finished."
+            xcode-select --install || true
+        else
+            echo "git is not installed. Install it first (e.g. sudo apt install git)."
+        fi
+        exit 1
+    fi
+
+    if [[ -d "$dir/.git" ]]; then
+        echo "==> Updating existing repository in $dir"
+        git -C "$dir" pull --ff-only
+    elif [[ ! -e "$dir" ]] || [[ -z "$(ls -A "$dir" 2>/dev/null)" ]]; then
+        echo "==> Cloning $repo into $dir"
+        git clone --branch "$branch" "$repo" "$dir"
+    else
+        # $dir exists with files but is no git repo (common for ~/.config).
+        # Check out into it; git refuses to overwrite files that would clash.
+        echo "==> $dir already exists, checking out $repo into it"
+        git -C "$dir" init -q
+        git -C "$dir" remote add origin "$repo" 2>/dev/null \
+            || git -C "$dir" remote set-url origin "$repo"
+        git -C "$dir" fetch -q origin "$branch"
+        git -C "$dir" checkout -t "origin/$branch"
+    fi
+
+    # Read prompts from the terminal, not from the curl pipe
+    if { : </dev/tty; } 2>/dev/null; then
+        exec bash "$dir/install.sh" "$@" </dev/tty
+    else
+        exec bash "$dir/install.sh" "$@"
+    fi
+}
+
+if [[ -z "${BASH_SOURCE[0]:-}" ]] || [[ ! -f "$(dirname "${BASH_SOURCE[0]}")/_installer/common.sh" ]]; then
+    bootstrap "$@"
+fi
+
 # Get the directory where this script is located
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INSTALLER_DIR="$SCRIPT_DIR/_installer"

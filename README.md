@@ -9,10 +9,32 @@
 
  > Install requires Neovim 0.9+. Always review the code before installing a configuration.
 
-Clone the repository and install the plugins:
+### Quick install (curl)
+
+Clone the repository into `~/.config` and run the installer in one go:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/CrixuAMG/config-folder/main/install.sh | bash
+```
+
+Arguments are passed on to the installer, e.g. a dry run that only clones and reports what would change:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/CrixuAMG/config-folder/main/install.sh | bash -s -- --check
+```
+
+- If `~/.config` is already a clone, it is updated with `git pull --ff-only`.
+- If `~/.config` exists but is not a git repository, the repo is checked out into it; git stops rather than overwrite files that clash.
+- Set `DOTFILES_DIR`, `DOTFILES_REPO` or `DOTFILES_BRANCH` to use another location, fork or branch, e.g. `curl -fsSL https://raw.githubusercontent.com/CrixuAMG/config-folder/main/install.sh | DOTFILES_DIR=~/dotfiles bash`.
+- Prompts (such as replacing an existing `~/.zshrc`) are read from your terminal, so they work through the pipe.
+
+### Manual install
+
+Clone the repository and run the installer:
 
 ```sh
 git clone git@github.com:CrixuAMG/config-folder ~/.config
+~/.config/install.sh
 ```
 
 After pulling the latest version of this repository, run `~/.config/install.sh` to update your configurations.
