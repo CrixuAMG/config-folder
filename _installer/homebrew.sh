@@ -26,8 +26,6 @@ BREW_PACKAGES=(
     tree-sitter-cli
     lazygit
     opencode
-    zellij
-    # yazi
     superfile
 )
 

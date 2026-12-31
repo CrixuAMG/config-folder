@@ -21,7 +21,7 @@ section "Commands on PATH"
 # What nushell, Neovim, lazygit and the bin/ scripts call. Keep in step with
 # _installer/homebrew.sh (formula names differ: neovim → nvim, ripgrep → rg, ...).
 commands=(nu nvim git starship atuin zoxide btop rg fd bat yarn delta jq tree
-  tree-sitter lazygit zellij opencode cairn perl)
+  tree-sitter lazygit opencode cairn perl)
 [ "$(uname)" = "Darwin" ] && commands+=(pbcopy)
 for c in "${commands[@]}"; do
   if command -v "$c" >/dev/null 2>&1; then ok "$c"; else bad "$c not found"; fi

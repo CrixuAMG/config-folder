@@ -69,15 +69,9 @@
 !cairn/prompts/
 !cairn/prompts/**
 
-!zellij/
-!zellij/config.kdl
-
 # opencode: config only (service.json is local state)
 !opencode/
 !opencode/opencode.json
-
-!yazi/
-!yazi/**
 
 ########################################
 # Backups, wherever an allow rule above would let them in

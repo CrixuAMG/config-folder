@@ -908,7 +908,6 @@ starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.n
 
 alias vim = nvim
 alias lg = lazygit
-alias z = zellij
 alias db = rainfrog --driver=mysql --username=root --password=password --host=localhost --port=3306
 alias a = php artisan
 
